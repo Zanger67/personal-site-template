@@ -105,6 +105,9 @@ h1, h2, h3, h4 {
 }
 
 h1, h2 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
+/* A font picked in the footer covers the whole page, headings included; only the
+   default pairs a serif with the text face. */
+html[data-font] :is(h1, h2, .site-title) { font-family: inherit; font-weight: 500; }
 h3, strong { color: var(--ink); }
 h1 { font-size: 2rem; letter-spacing: -0.015em; line-height: 1.1; margin-bottom: 0.75rem; }
 h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }

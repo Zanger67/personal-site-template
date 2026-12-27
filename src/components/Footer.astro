@@ -28,6 +28,7 @@ const links = enabledFooterLinks.map(l => ({
       <label class="font-picker">
         <span class="font-label">favourite fonts</span>
         <select id="font-select">
+          <option value="newsreader">Newsreader + Atkinson</option>
           <option value="atkinson-hyperlegible">Atkinson Hyperlegible</option>
           <option value="inter">Inter</option>
           <option value="palatino">Palatino</option>
@@ -45,18 +46,22 @@ const links = enabledFooterLinks.map(l => ({
 
 <script>
   const select = document.getElementById('font-select') as HTMLSelectElement;
-  const saved = localStorage.getItem('font') || 'atkinson-hyperlegible';
+  // The site's own pairing (Newsreader headings, Atkinson text) is what renders with
+  // no `data-font` set, so choosing it clears the saved choice. Any other option
+  // puts the whole page in that one font (see global.css).
+  const DEFAULT_FONT = 'newsreader';
 
-  select.value = saved;
+  select.value = localStorage.getItem('font') || DEFAULT_FONT;
 
   select.addEventListener('change', () => {
     const value = select.value;
-    if (value === 'atkinson-hyperlegible') {
+    if (value === DEFAULT_FONT) {
       document.documentElement.removeAttribute('data-font');
+      localStorage.removeItem('font');
     } else {
       document.documentElement.setAttribute('data-font', value);
+      localStorage.setItem('font', value);
     }
-    localStorage.setItem('font', value);
   });
 </script>
 
