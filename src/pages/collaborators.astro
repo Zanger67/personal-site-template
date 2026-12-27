@@ -357,13 +357,6 @@ const intro = (profile as any).pageMeta?.collaborators
 </BaseLayout>
 
 <style>
-  /* Width is governed by `main`, which this page widens well past the site's
-     default 680px column. Page-scoped: this rule ships only with /collaborators,
-     so every other page keeps the narrow `main`. (`body main` = specificity win.) */
-  :global(body main) {
-    max-width: min(1120px, 100%);
-  }
-
   .page {
     padding-bottom: 2rem;
   }
@@ -394,6 +387,7 @@ const intro = (profile as any).pageMeta?.collaborators
   .group-head {
     font-size: 0.68rem;
     font-weight: 600;
+    font-family: inherit;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-muted);
@@ -404,7 +398,7 @@ const intro = (profile as any).pageMeta?.collaborators
 
   .collab {
     /* no divider line between people */
-    scroll-margin-top: 80px;   /* jump/deep-link target clears the header */
+    scroll-margin-top: 8px;   /* on top of the header clearance from global.css */
     border-radius: 4px;
   }
 

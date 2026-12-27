@@ -1,28 +1,37 @@
 :root {
-  --bg: #fafcfa;
-  --bg-alt: #f0f5f1;
-  --text: #1a1a1a;
-  --text-muted: #6b7b6e;
-  --accent: #5a8f62;
-  --accent-hover: #4a7a52;
-  --accent-light: #e6efe7;
-  --border: #d4ddd5;
-  --max-width: 680px;
-  --max-width-wide: 880px;
+  --bg: #f6faf5;
+  --bg-alt: #eaf2ea;
+  --ink: #1d2a20;
+  --text: #323d34;
+  --text-muted: #566b5a;
+  --faint: #7f9383;
+  --accent: #2f7a41;
+  --accent-hover: #246234;
+  --accent-line: rgb(47 122 65 / 0.45);
+  --accent-light: #dfeee1;
+  --border: rgb(38 84 49 / 0.17);
+  --rule: rgb(47 122 65 / 0.55);
+  --serif: 'Newsreader', Georgia, serif;
+  --section-gap: 72px;
+  --max-width: 904px; /* 864px of content + the 1.25rem gutters */
   --maple-leaf-color: var(--accent);
   --maple-leaf-opacity: 0.10;
   color-scheme: light;
 }
 
 html[data-theme="dark"] {
-  --bg: #1a1e1a;
-  --bg-alt: #252a25;
-  --text: #e0e4e0;
-  --text-muted: #8a9a8d;
-  --accent: #7ab882;
-  --accent-hover: #8ec896;
-  --accent-light: #2a3a2c;
-  --border: #3a453b;
+  --bg: #171e18;
+  --bg-alt: #202a22;
+  --ink: #e6eee5;
+  --text: #cfd9cf;
+  --text-muted: #92a596;
+  --faint: #6d8072;
+  --accent: #82c48b;
+  --accent-hover: #9ad3a1;
+  --accent-line: rgb(130 196 139 / 0.45);
+  --accent-light: #263a2a;
+  --border: rgb(150 205 158 / 0.17);
+  --rule: rgb(130 196 139 / 0.45);
   --maple-leaf-opacity: 0.12;
   color-scheme: dark;
 }
@@ -36,9 +45,11 @@ html[data-theme="dark"] {
 }
 
 html {
-  font-family: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Jump targets stop below the sticky header (56px) instead of under it. */
+  scroll-padding-top: 72px;
+  font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--text);
   background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -75,7 +86,7 @@ main {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 3rem 1.25rem 0;
 }
 
 a {
@@ -93,9 +104,11 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-h1 { font-size: 1.75rem; margin-bottom: 0.75rem; }
-h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
-h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+h1, h2 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
+h3, strong { color: var(--ink); }
+h1 { font-size: 2rem; letter-spacing: -0.015em; line-height: 1.1; margin-bottom: 0.75rem; }
+h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+h3 { font-size: 0.97rem; margin-bottom: 0.4rem; }
 
 p { margin-bottom: 1rem; }
 
@@ -378,3 +391,37 @@ img.ctip-icon {
   white-space: nowrap;
   border: 0;
 }
+
+/* Long-form text keeps a readable measure inside the wider page column. */
+.prose > * { max-width: 640px; }
+
+/* ---- Section heads and rows --------------------------------------------
+   Ruled section heads over hairline-separated rows (the homepage's lists). */
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-head h2 { margin: 0; }
+.section-head a { font-size: 0.82rem; font-weight: 500; color: var(--accent); }
+
+.row-list { list-style: none; margin: 0; padding: 0; }
+.row { margin: 0; padding: 16px 0 18px; }
+.row + .row { border-top: 1px solid var(--border); }
+.row p, .row h3 { margin: 0; }
+.row-meta, .row-date { font-size: 0.82rem; line-height: 1.5; color: var(--text-muted); }
+.row-highlight { color: var(--ink); font-weight: 500; }
+.row .row-title { margin-top: 2px; font-size: 0.97rem; font-weight: 600; line-height: 1.4; }
+.row-title a { color: inherit; }
+.row .row-text { margin-top: 4px; font-size: 0.88rem; color: var(--text-muted); }
+.row .row-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 6px; font-size: 0.82rem; font-weight: 500; }
+.row-links a { color: var(--text-muted); }
+.row-links a:hover, .row-title a:hover { color: var(--accent); }
+.section-head a:hover { color: var(--accent-hover); }
+.row-title a:hover { text-decoration: none; }
+.ext { margin-left: 2px; font-size: 0.85em; font-weight: 400; color: var(--faint); }

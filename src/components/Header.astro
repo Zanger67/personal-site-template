@@ -138,6 +138,12 @@ const isActive = (href: string) => {
     }
   });
 
+  // The header's hairline only appears once the page has scrolled under it.
+  const siteHeader = document.querySelector('.site-header');
+  const markScrolled = () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 4);
+  window.addEventListener('scroll', markScrolled, { passive: true });
+  markScrolled();
+
   // Collapsed-nav dropdown (shown only at narrow widths via CSS).
   const navToggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
@@ -180,14 +186,23 @@ const isActive = (href: string) => {
 
 <style>
   .site-header {
-    border-bottom: 1px solid var(--border);
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  .site-header.is-scrolled {
+    border-bottom-color: var(--border);
   }
 
   nav {
-    max-width: 1012px;
+    max-width: var(--max-width);
+    height: 56px;
     margin: 0 auto;
-    padding: 1rem 1.25rem;
+    padding: 0 1.25rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -195,9 +210,10 @@ const isActive = (href: string) => {
   }
 
   .site-title {
-    font-weight: 600;
+    font-family: var(--serif);
+    font-weight: 450;
     font-size: 1.1rem;
-    color: var(--text);
+    color: var(--ink);
     text-decoration: none;
   }
 
@@ -227,10 +243,16 @@ const isActive = (href: string) => {
     padding-bottom: 2px;
   }
 
+  li { margin: 0; }
+
   li a:hover,
   li a.active {
-    color: var(--accent);
-    border-bottom: 1.5px solid var(--accent);
+    color: var(--ink);
+  }
+
+  li a.active {
+    text-decoration: underline 1px var(--accent);
+    text-underline-offset: 7px;
   }
 
   #theme-toggle {
@@ -269,8 +291,7 @@ const isActive = (href: string) => {
   }
 
   .misc-toggle:hover {
-    color: var(--accent);
-    border-bottom: 1.5px solid var(--accent);
+    color: var(--ink);
   }
 
   .misc-menu {
@@ -330,8 +351,12 @@ const isActive = (href: string) => {
 
   .contact-quick:hover,
   .contact-quick.active {
-    color: var(--accent);
-    border-bottom: 1.5px solid var(--accent);
+    color: var(--ink);
+  }
+
+  .contact-quick.active {
+    text-decoration: underline 1px var(--accent);
+    text-underline-offset: 7px;
   }
 
   .nav-toggle {

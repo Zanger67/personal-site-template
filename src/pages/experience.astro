@@ -167,7 +167,7 @@ interface OrgRole {
   // Affiliations only: timeline categories (first = primary colour/lane, rest are
   // extra filters). Clubs ignore this — they are always the "clubs" category.
   categories?: string[];
-  // Affiliations only: opt this role into the homepage "Affiliations" sidebar
+  // Affiliations only: opt this role into the homepage's experience rows
   // (index.astro). Independent of the timeline's current/past split.
   homepage?: boolean;
 }
@@ -258,7 +258,7 @@ const detailLinks = (ls: { label: string; url: string | null | undefined }[]): {
     .filter((l, i, arr) => arr.findIndex(x => x.url === l.url) === i);
 
 // "Incoming" (a future-dated role/membership) tagging lives in ../utils/incoming
-// (isIncomingStart / withIncoming), shared with the homepage sidebar so a
+// (isIncomingStart / withIncoming), shared with the homepage rows so a
 // future-dated entry reads "<name> (incoming)" the same way in every view.
 
 // Rows for an org's tree: its specific roles, then the blanket `membership` shown
@@ -1278,11 +1278,10 @@ const cfg = { categories: CATEGORIES, typeOrder: TYPE_ORDER, summerCols: SUMMER_
        The breakpoint is 1050px, not the list-view breakpoint (830px): now that
      the timeline never shrinks below the list width (--max-width, floored below),
      the push layout needs room for a full list-width chart PLUS the tab beside it
-     (~680 + ~300 ≈ 1000px). Below ~1043px that doesn't fit, so we overlay instead
-     of pushing — otherwise opening the tab would squeeze the chart under the list
-     width. Above it, --tl-chart-w is already ≥ the list width, so the push rules
-     need no floor. (The list-view default at ≤830px is a separate concern — a
-     narrow *viewport* — and keeps its own breakpoint in the scripts.) */
+     (at least ~700 + ~300 ≈ 1000px). Below that we overlay instead of pushing —
+     otherwise opening the tab would squeeze the chart too far. (The list-view
+     default at ≤830px is a separate concern — a narrow *viewport* — and keeps its
+     own breakpoint in the scripts.) */
   @media (max-width: 1050px) {
     /* Overlay mode: the tab floats above (position:fixed), so the chart no longer
        reserves room beside it — let it use the full page width, and do NOT grow
@@ -1849,7 +1848,6 @@ const cfg = { categories: CATEGORIES, typeOrder: TYPE_ORDER, summerCols: SUMMER_
       width: min(420px, 75vw);
       margin-left: 0; max-height: none; z-index: 60;
       background: var(--bg); border-left: 1px solid var(--border);
-      box-shadow: -6px 0 30px rgba(0, 0, 0, 0.22);
       transform: translateX(100%);
       transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       /* We own horizontal gestures here (swipe-to-close); the browser keeps
@@ -1857,7 +1855,8 @@ const cfg = { categories: CATEGORIES, typeOrder: TYPE_ORDER, summerCols: SUMMER_
          swipe can be claimed for back-navigation and never reach our handler. */
       touch-action: pan-y;
     }
-    .tl-detail.open { transform: translateX(0); margin-left: 0; }
+    /* Shadow only while open: closed, it would show along the screen's right edge. */
+    .tl-detail.open { transform: translateX(0); margin-left: 0; box-shadow: -6px 0 30px rgba(0, 0, 0, 0.22); }
     .tl-detail-panel {
       width: 100%; height: 100%; max-height: 100dvh;
       padding: 1.25rem 1.25rem 1.5rem;
@@ -2411,7 +2410,7 @@ const cfg = { categories: CATEGORIES, typeOrder: TYPE_ORDER, summerCols: SUMMER_
     // looking. If that occurrence is already comfortably on-screen we only nudge
     // a little in its direction (a directional hint); otherwise we scroll it to
     // a comfortable spot in the viewport. Vertical only — years run down the
-    // page, and the header isn't sticky so the whole viewport height is usable.
+    // page. The sticky header covers only the top 56px, clear of the spot used.
     function scrollToItem(it: Item) {
       const bars = Array.from(document.querySelectorAll<HTMLElement>('.tl-bar'))
         .filter(b => b.dataset.id === String(it.id) && b.offsetParent !== null);

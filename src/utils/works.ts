@@ -4,7 +4,7 @@
 // The same three sources are projected two ways:
 //   • the CARD model (getWorkItems / WorkItem, at the bottom of this file) — the
 //     full <WorkCard> shape, used by src/pages/works.astro for its tabs and by
-//     the homepage for its featured "Works" section;
+//     the homepage for its publications and project cards;
 //   • the RELATED-ROW model (allWorks / PooledWork) — a lighter display shape for
 //     the "Related" list at the bottom of the project/blog detail pages (mirrors
 //     the timeline info-drawer's Related list, but as real links). It differs on
@@ -41,7 +41,7 @@ export type WorkKind = 'Project' | 'Publication' | 'Blog';
 
 // Kind → experience-timeline category colour, so a related row's dot is colour-keyed
 // to the timeline (see CATEGORIES in experience.astro). Blog has no timeline
-// category, so it borrows Misc by design. Shared with works.astro.
+// category, so it borrows Misc by design. Shared with people.ts.
 export const KIND_CAT: Record<WorkKind, string> = {
   Project: '#e0883c',     // timeline 'projects'
   Publication: '#a06fd6', // timeline 'research'
@@ -243,7 +243,7 @@ interface Org {
 
 // Role dates are loose "YYYY-MM"/"YYYY" strings (like publications) — reuse
 // fmtPubDate per endpoint, then join into a range. An open end reads "– Present".
-const fmtRoleRange = (start?: string | null, end?: string | null): string => {
+export const fmtRoleRange = (start?: string | null, end?: string | null): string => {
   if (!start && !end) return '';
   if (start && !end) return `${fmtPubDate(start)} – Present`;
   if (!start && end) return fmtPubDate(end);
@@ -345,9 +345,8 @@ export async function getRelatedWorks(self: RelatedSelf): Promise<RelatedItem[]>
 // --- Card model -------------------------------------------------------------
 // The full <WorkCard> shape. Both Works views build from getWorkItems(), so an
 // item reads identically wherever it appears: the tabbed /works page renders
-// every item (grouped per tab), the homepage renders only the `main`-flagged
-// ones. A caller decides which fields it passes on — the homepage, for one,
-// drops the author list and tags to keep its cards to title · venue · org.
+// every item (grouped per tab) as cards, the homepage renders the `main`-flagged
+// papers and a few projects as plain rows, using only some of the fields.
 
 // Every Works item — from any category — is normalized to this one shape.
 export interface WorkItem {
@@ -391,7 +390,7 @@ export const ONGOING = Number.MAX_SAFE_INTEGER;
 export const byMainThenDate = (a: WorkItem, b: WorkItem): number =>
   (Number(b.main) - Number(a.main)) || (b.sortDate - a.sortDate);
 
-// Ordering for the homepage's featured list, where the `main` flag is the filter
+// Ordering for the homepage's publications, where the `main` flag is the filter
 // rather than a rank: purely by START date, newest first. A range does NOT get
 // pulled forward for still being open — of two things begun in June, one that ran
 // June–August outranks one running June–Present, because ties break on the EARLIER

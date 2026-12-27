@@ -62,16 +62,17 @@ const links = enabledFooterLinks.map(l => ({
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--border);
-    margin-top: auto;
+    margin-top: 96px;
     /* Opaque so it occludes the part of the maple leaf (z-index: -1) behind it. */
     background: var(--bg);
   }
 
   .footer-inner {
-    max-width: 1012px;
+    max-width: var(--max-width);
     margin: 0 auto;
-    padding: 1.5rem 1.25rem;
+    padding: 1.25rem 1.25rem 3rem;
+    /* Inset by the gutters so the rule lines up with the content edges. */
+    background: linear-gradient(var(--border), var(--border)) top / calc(100% - 2.5rem) 1px no-repeat;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -107,13 +108,13 @@ const links = enabledFooterLinks.map(l => ({
 
   .font-label {
     font-size: 0.75rem;
-    color: var(--border);
+    color: var(--faint);
     cursor: default;
   }
 
   select {
     font-size: 0.75rem;
-    color: var(--border);
+    color: var(--faint);
     background: transparent;
     border: 1px solid var(--border);
     border-radius: 3px;
@@ -126,6 +127,10 @@ const links = enabledFooterLinks.map(l => ({
     color: var(--text-muted);
     border-color: var(--text-muted);
   }
+
+  li { margin: 0; }
+
+  li a { color: var(--text-muted); }
 
   p { margin: 0; }
 

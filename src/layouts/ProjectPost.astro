@@ -90,11 +90,10 @@ const links = [
 </BaseLayout>
 
 <style>
-  /* Role line under the title — mirrors WorkCard's italic subtitle. */
+  /* Role line under the title — mirrors WorkCard's subtitle. */
   .post-role {
     font-size: 0.95rem;
-    font-style: italic;
-    color: var(--accent);
+    color: var(--text-muted);
     margin: 0.2rem 0 0.35rem;
   }
 
@@ -103,7 +102,7 @@ const links = [
     font-size: 0.9rem;
   }
 
-  /* Affiliation chips — mirror WorkCard's outlined "@ org" chips. */
+  /* Affiliations — mirror WorkCard's "@ org" labels. */
   .post-affils {
     display: flex;
     flex-wrap: wrap;
@@ -114,9 +113,6 @@ const links = [
   .affil-chip {
     font-size: 0.75rem;
     color: var(--text-muted);
-    border: 1px solid var(--border);
-    padding: 0.15rem 0.5rem;
-    border-radius: 3px;
   }
 
   .affil-chip::before {
@@ -127,7 +123,7 @@ const links = [
 
   /* The contributor line's styles live with it, in <Contributors>. */
 
-  /* Mirrors WorkCard's tag chips. */
+  /* Mirrors WorkCard's tags. */
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -137,30 +133,21 @@ const links = [
 
   .tag {
     font-size: 0.75rem;
-    color: var(--accent);
-    background: var(--accent-light);
-    padding: 0.15rem 0.5rem;
-    border-radius: 3px;
+    color: var(--faint);
   }
 
-  /* Mirrors the timeline info-tab's `.d-links` button row. */
+  /* Same links as the timeline info-tab's `.d-links` row, as plain text. */
   .post-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0 16px;
     margin-top: 0.75rem;
   }
 
   .post-links a {
     font-size: 0.82rem;
-    padding: 0.25rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
+    font-weight: 500;
     text-decoration: none;
     color: var(--accent);
-  }
-
-  .post-links a:hover {
-    border-color: var(--accent);
   }
 </style>

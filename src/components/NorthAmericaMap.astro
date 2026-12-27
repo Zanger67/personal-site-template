@@ -4,7 +4,7 @@
 // renders only the chrome + an aspect-ratio-reserved canvas, then lazily
 // client-renders the interactive SVG on scroll-into-view: the heavy path data
 // is dynamic-imported (a separate, cached code-split chunk) and handed to
-// buildMapSvg() (src/utils/mapSvg.ts). Same component on / and /map.
+// buildMapSvg() (src/utils/mapSvg.ts). Used on /map.
 interface Props {
   class?: string;
 }

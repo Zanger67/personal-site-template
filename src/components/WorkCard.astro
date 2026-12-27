@@ -44,13 +44,13 @@ interface Props {
   dateLabel?: string | null;
   /** Muted blurb under the header (description / authors). */
   description?: string | null;
-  /** Optional italic line between header and description (e.g. a publication venue). */
+  /** Optional line between header and description (e.g. a publication venue). */
   subtitle?: string | null;
   /** Publication distinction ("Oral", "Spotlight", …) — a badge closing the subtitle line. */
   distinction?: string | null;
   /** Credited names (publications) — rendered as their own line, each linked. */
   authors?: AuthorChip[];
-  /** Affiliated orgs/labs — rendered as distinct outlined chips before the tags. */
+  /** Affiliated orgs/labs — rendered as muted "@ org" labels before the tags. */
   affiliations?: string[];
   tags?: string[];
   /** Generic stat chips (Repo Stars, Citations, …) — rendered on their own row. */
@@ -61,8 +61,6 @@ interface Props {
   featured?: boolean;
   /** Recent-activity type label ("Project"/"Publication"/"Blog"). Omit on single-type tabs. */
   kind?: string | null;
-  /** Colour for the kind swatch (experience-timeline category colour). */
-  kindColor?: string | null;
 }
 
 const {
@@ -80,7 +78,6 @@ const {
   links = [],
   featured = false,
   kind = null,
-  kindColor = null,
 } = Astro.props;
 
 const extAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
@@ -119,7 +116,7 @@ const fallbackLegend = asideLegend;
   <div class="work-main">
   {kind && (
     <div class="work-typerow">
-      <span class="work-kind" style={kindColor ? `--cat: ${kindColor}` : undefined}>{kind}</span>
+      <span class="work-kind">{kind}</span>
       {featured && <span class="featured-tag" title="Featured — flagged as a highlight">★ Featured</span>}
     </div>
   )}
@@ -523,18 +520,18 @@ const fallbackLegend = asideLegend;
   }
 
   /* The margin only exists on a wide enough viewport: the content column is
-     680px, so two ~14rem margins need ~1130px. Under that there is nowhere to
+     864px, so two ~14rem margins need ~1310px. Under that there is nowhere to
      put the column, and its rows print as an ordinary key under the authors
      instead (`.work-affilkey.is-fallback`, rendered alongside it above) — a
      phone has no hover, so neither the column's fade-in nor a floating popup
      would be reachable there. Exactly one of the two shows at any width. */
-  @media (max-width: 1149px) {
+  @media (max-width: 1339px) {
     .work-aside {
       display: none;
     }
   }
 
-  @media (min-width: 1150px) {
+  @media (min-width: 1340px) {
     .work-affilkey.is-fallback {
       display: none;
     }
@@ -548,24 +545,9 @@ const fallbackLegend = asideLegend;
     margin-bottom: 0.35rem;
   }
 
-  /* Colour-keyed to the experience timeline via the inline --cat variable. */
   .work-kind {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--cat, var(--text-muted));
-  }
-
-  .work-kind::before {
-    content: '';
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 2px;
-    background: var(--cat, var(--text-muted));
+    font-size: 0.82rem;
+    color: var(--text-muted);
   }
 
   /* ── Header row: title (+ featured on single-type tabs) and date ───────── */
@@ -586,8 +568,9 @@ const fallbackLegend = asideLegend;
 
   /* The one canonical header style, shared by every Works view. */
   .work-title {
-    font-size: 1.05rem;
+    font-size: 0.97rem;
     font-weight: 600;
+    line-height: 1.4;
     margin: 0;
   }
 
@@ -613,14 +596,13 @@ const fallbackLegend = asideLegend;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #d4a017;
+    color: var(--accent);
     white-space: nowrap;
   }
 
   /* ── Body ──────────────────────────────────────────────────────────────── */
   .work-subtitle {
-    font-size: 0.85rem;
-    font-style: italic;
+    font-size: 0.82rem;
     color: var(--text-muted);
     margin: 0.25rem 0 0;
   }
@@ -649,7 +631,7 @@ const fallbackLegend = asideLegend;
 
   .work-desc {
     color: var(--text-muted);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     margin: 0.3rem 0 0;
   }
 
@@ -774,20 +756,14 @@ const fallbackLegend = asideLegend;
 
   .tag {
     font-size: 0.75rem;
-    color: var(--accent);
-    background: var(--accent-light);
-    padding: 0.15rem 0.5rem;
-    border-radius: 3px;
+    color: var(--faint);
   }
 
-  /* Affiliation chip — an org/lab the item is tied to. Outlined + muted (with a
-     leading "@") to read as a distinct entity, not a topic tag. */
+  /* An org/lab the item is tied to — the leading "@" and a darker tone than the
+     topic tags mark it as a distinct entity. */
   .affil-chip {
     font-size: 0.75rem;
     color: var(--text-muted);
-    border: 1px solid var(--border);
-    padding: 0.15rem 0.5rem;
-    border-radius: 3px;
   }
 
   .affil-chip::before {
@@ -797,7 +773,8 @@ const fallbackLegend = asideLegend;
   }
 
   .ext-links a {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
     color: var(--text-muted);
     text-decoration: none;
   }

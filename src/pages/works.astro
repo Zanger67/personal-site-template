@@ -2,15 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { isRouteEnabled } from '@config/site';
-import { KIND_CAT, getWorkItems, byMainThenDate } from '../utils/works';
+import { getWorkItems, byMainThenDate } from '../utils/works';
 import profile from '../data/profile.json';
 
 if (!isRouteEnabled('works')) return Astro.rewrite('/404');
 
 // Every item — from any category — is normalized to one <WorkCard> shape by
-// getWorkItems(), which the homepage's featured "Works" section builds from too
-// (see ../utils/works, which also owns the date formatters, the kind→colour map
-// KIND_CAT, and the byMainThenDate ordering used across these tabs).
+// getWorkItems(), which the homepage's publications and project cards build from
+// too (see ../utils/works, which also owns the date formatters and the
+// byMainThenDate ordering used across these tabs).
 
 // Each category is pulled out of the shared pool and ordered with the shared
 // comparator. An empty list (route disabled OR no items) hides its tab.
@@ -75,7 +75,6 @@ const activeId = tabs[0]?.id ?? null;
               links={item.links}
               featured={item.main}
               kind={item.kind}
-              kindColor={KIND_CAT[item.kind]}
             />
           ))}
         </section>

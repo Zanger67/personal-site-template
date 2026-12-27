@@ -13,10 +13,6 @@ if (!isRouteEnabled('map')) return Astro.rewrite('/404');
 </BaseLayout>
 
 <style>
-  :global(main:has(.map-container)) {
-    max-width: var(--max-width-wide);
-  }
-
   .subtitle {
     color: var(--text-muted);
     font-size: 0.92rem;
