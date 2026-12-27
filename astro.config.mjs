@@ -17,6 +17,9 @@ export default defineConfig({
   // Projects/Publications/Blog listings merged into the tabbed /works page —
   // forward the old standalone URLs to the matching tab. (Detail pages like
   // /projects/<slug> and /blog/<slug> are unaffected.)
+  // Fetch an internal page as soon as its link is hovered or focused, so the click
+  // usually finds it already loaded.
+  prefetch: { prefetchAll: true },
   redirects: {
     '/timeline': `${base}/experience/`,
     '/projects': `${base}/works/#projects`,
