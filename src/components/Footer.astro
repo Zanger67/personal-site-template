@@ -68,8 +68,7 @@ const links = enabledFooterLinks.map(l => ({
 <style>
   .site-footer {
     margin-top: 96px;
-    /* Opaque so it occludes the part of the maple leaf (z-index: -1) behind it. */
-    background: var(--bg);
+    /* No background, so the maple leaf behind the page (z-index: -1) stays whole. */
   }
 
   .footer-inner {
