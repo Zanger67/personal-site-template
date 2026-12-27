@@ -14,20 +14,44 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two builds, one site: a repo gets a single Pages site and each deploy replaces
+# all of it, so the frozen original design (branch `classic`) is rebuilt here and
+# published under /classic/ next to the current one. The classic steps only run in
+# the template's own repo; copies of it usually have no `classic` branch.
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: main
+      - uses: actions/checkout@v4
+        if: github.repository == 'Zanger67/personal-site-template'
+        with:
+          ref: classic
+          path: classic
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: '*/package-lock.json'
+
       - run: npm ci
+        working-directory: main
       - run: npm run build
+        working-directory: main
+
+      - name: Build classic into /classic/
+        if: github.repository == 'Zanger67/personal-site-template'
+        working-directory: classic
+        run: |
+          npm ci
+          npm run build
+          mv dist ../main/dist/classic
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/
+          path: main/dist/
 
   deploy:
     needs: build

@@ -8,6 +8,27 @@ site is mostly a matter of editing data, not components.
 The demo content uses **Buzz** (Georgia Tech's mascot) as filler; swap in your own
 data to make it yours.
 
+## Designs
+
+| Minimal (current) | Classic (frozen) |
+| --- | --- |
+| [![Minimal homepage: intro beside a portrait, then ruled sections of dated rows](docs/screenshots/minimal.png)](https://zanger67.github.io/personal-site-template/) | [![Classic homepage: places map in the main column, sidebar with education and affiliations](docs/screenshots/classic.png)](https://zanger67.github.io/personal-site-template/classic/) |
+| **[Live demo](https://zanger67.github.io/personal-site-template/)** · branch [`main`](https://github.com/Zanger67/personal-site-template/tree/main) | **[Live demo](https://zanger67.github.io/personal-site-template/classic/)** · branch [`classic`](https://github.com/Zanger67/personal-site-template/tree/classic) · tag [`classic-v1`](https://github.com/Zanger67/personal-site-template/tree/classic-v1) |
+| Maintained: fixes and new features land here. | The original design. No longer maintained. |
+
+To start from classic, use the `classic-v1` tag, which is set up to deploy as a site
+of its own (the `classic` branch only exists to be published under `/classic/`):
+
+```sh
+git clone --branch classic-v1 --single-branch https://github.com/Zanger67/personal-site-template.git my-site
+cd my-site
+git switch -c main
+git remote set-url origin <your repo URL>
+```
+
+Then set `site` and `base` in `astro.config.mjs`. The rest of this README describes
+`main`; classic has its own.
+
 ## Tech stack
 
 - **[Astro 6](https://astro.build/)** — static site generator, zero client JS by default
@@ -60,10 +81,11 @@ personal-site-template/
 
 | Route                    | File                          | Purpose                                              |
 | ------------------------ | ----------------------------- | ---------------------------------------------------- |
-| `/`                      | `index.astro`                 | Homepage — intro, highlights, sidebar                |
+| `/`                      | `index.astro`                 | Homepage — intro, publications, projects, experience |
 | `/works`                 | `works.astro`                 | Tabbed hub for Projects, Publications & Blog         |
 | `/experience`            | `experience.astro`            | Gantt-style timeline + info-tab drawer               |
 | `/contact`               | `contact.astro`               | Contact page (primary/sub link tree)                 |
+| `/collaborators`         | `collaborators.astro`         | People, with the works and roles shared with each    |
 | `/map`                   | `map.astro`                   | Places-visited map                                   |
 | `/fun-facts`             | `fun-facts.astro`             | Fun facts list                                       |
 | `/favourites`            | `favourites.astro`            | "Favourite internet corners" links                   |
@@ -80,7 +102,8 @@ personal-site-template/
 ### `src/components/`
 
 `Header`, `Footer`, `WorkCard` (project/publication/post card), `BackToWorks`
-(tab/scroll-restoring back link), and the map pieces `NorthAmericaMap` / `MapleLeaf`.
+(tab/scroll-restoring back link), `NorthAmericaMap` (the `/map` page) and `MapleLeaf`
+(the background leaf).
 
 ## Content & data
 
@@ -95,11 +118,13 @@ Three collections, each schema-validated at build time:
 | ---------- | ------------------------ | --------------------------------------------------------- |
 | `projects` | `src/content/projects/`  | One `.md` per project; frontmatter drives Works + timeline |
 | `blog`     | `src/content/blog/`      | One `.md` per post; feeds the Blog tab + RSS               |
-| `sections` | `src/content/sections/`  | Free-form prose blocks (e.g. the homepage intro)          |
+| `sections` | `src/content/sections/`  | Homepage prose: `intro.md`, and the optional `earlier.md` |
 
 Shared frontmatter fields worth knowing:
 
-- **`main`** — bubbles an item to the top of the Works tabs / timeline highlights.
+- **`main`** — bubbles an item to the top of the Works tabs / timeline highlights, and
+  to the front of the homepage's three project cards. Publications carry it too: the
+  homepage lists exactly the flagged ones.
 - **`tags`** — chips shown on Works cards.
 - **`affiliations`** — org strings that cross-link an item to that org on the timeline.
 - **`collaborators`** / publication `authors` — name strings resolved against the
@@ -114,8 +139,8 @@ Shared frontmatter fields worth knowing:
 | --------------------------- | ------------------------------------------------------------ |
 | `profile.json`              | Identity + homepage content (name, greeting, friends, meta)  |
 | `organizations.json`        | Clubs/orgs with roles + membership windows                   |
-| `affiliations.json`         | Experience orgs (roles, timeline windows, categories)        |
-| `education.json`            | Education entries                                             |
+| `affiliations.json`         | Experience orgs (roles, timeline windows, categories); `homepage: true` puts a role on the homepage |
+| `education.json`            | Education entries (timeline + homepage rows)                  |
 | `publications.json`         | Publications list                                            |
 | `awards.json`               | Awards                                                       |
 | `certifications.json`       | Certifications (name, issuer, url, date)                     |
@@ -125,8 +150,8 @@ Shared frontmatter fields worth knowing:
 | `collaborators.json`        | People registry — `slug → { display-name, url, urls }`       |
 | `favourites.json`           | Favourite-internet-corners links                             |
 | `fun-facts.json`            | Fun facts                                                    |
-| `languages.json`            | Spoken/programming languages (homepage sidebar)              |
-| `map-config.json` + `map-paths.ts` | Map page — visited places + SVG geometry              |
+| `languages.json`            | Spoken/programming languages (homepage “Misc.” row)          |
+| `map-config.json` + `map-paths.ts` | Map page — visited places + SVG geometry; its pinned cities are the homepage “Places” row |
 | `relationLabels.json`       | Org name → drawer tab label                                  |
 | `relationGroupLabels.json`  | Relation-group slug → human label                            |
 
@@ -140,7 +165,14 @@ out code, flip a boolean:
 - **`routes`** — each top-level page. A disabled route drops out of the nav *and*
   its page 404s when visited.
 - **`footerLinks`** — footer links to render.
-- **`homeSections`** — which homepage blocks appear.
+- **`homeSections`** — which homepage blocks appear:
+  - `works` — selected publications and the project cards together; `projects` hides
+    just the cards.
+  - `affiliations` / `education` — the two halves of “Experience & education”.
+    `affiliations` also covers the prose above the rows
+    (`src/content/sections/earlier.md`; delete the file to go without it).
+  - `recentPosts` — the Blog list.
+  - `places` / `languages` / `friends` — one-line rows under “Misc.”.
 - **`timeline.showIncoming`** — whether future-dated ("incoming") entries chart on the timeline.
 
 ### `astro.config.mjs`
@@ -188,6 +220,10 @@ ships in the `personal-site` repo and inspects whichever repo it lives in by def
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site and publishes `dist/` to **GitHub
-Pages** on every push to `main` (and via manual `workflow_dispatch`). Set the
-repository's Pages source to "GitHub Actions" to enable it.
+`.github/workflows/deploy.yml` builds the site and publishes it to **GitHub Pages** on
+every push to `main` (and via manual `workflow_dispatch`). Set the repository's Pages
+source to "GitHub Actions" to enable it.
+
+In this repository the workflow also builds the `classic` branch and publishes it under
+`/classic/`. Those steps are skipped everywhere else, so in your own copy you can ignore
+or delete them.
