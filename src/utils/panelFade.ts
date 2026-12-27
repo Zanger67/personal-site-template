@@ -1,11 +1,9 @@
 /**
- * Tab-panel transitions — the page transition, scaled down to a panel.
+ * Tab-panel transitions.
  *
  * Swapping tabs fades the outgoing panel down and the incoming one up from
- * slightly below, the same shape as a page navigation (BaseLayout's `is-leaving`
- * + `main`'s `page-enter`), only quicker and with a smaller lift: a panel is a
- * smaller unit than a page, and the tab bar itself updates instantly so the
- * click still feels immediate.
+ * slightly below. The tab bar itself updates instantly so the click still feels
+ * immediate.
  *
  * This is the timing half; the CSS half is `.panel-leaving` / `.panel-entering`
  * in global.css (with the `--panel-*-duration` vars this file's constant mirrors).

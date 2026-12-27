@@ -170,63 +170,32 @@ img {
 .prose a:hover { color: var(--accent-hover); }
 
 /* ---- Page transitions --------------------------------------------------
-   Content fades up from slightly below on load; on an internal-link click a
-   small script (BaseLayout) adds `is-leaving` to fade the content out before it
-   navigates — a quick, symmetric fade across page loads. Only what differs
-   between pages fades: the header and maple leaf hold still, since fading them
-   out only for the next page to paint them at full strength reads as a flash.
-   The footer fades without the lift. Pure-CSS fade-in is
-   the progressive-enhancement baseline; the fade-out needs the script.
-   `animation-fill-mode: backwards` (NOT forwards/both) is deliberate: it lets
-   `main` revert to `transform: none` once the animation ends, so it never
-   leaves a lingering transform — a retained transform would turn `main` into
-   the containing block for its `position: fixed` descendants (e.g. the
-   experience-page drawer/overlay) and mislocate them. */
-:root {
-  --page-enter-duration: 0.36s;
-  --page-leave-duration: 0.2s;
-}
-
+   The browser's own cross-document view transition (Chrome 126, Safari 18.2,
+   Firefox 162): it holds the old page on screen until the next one is ready, then
+   crossfades straight between them, so there is never an empty frame. Whatever is
+   identical on both pages (header, maple leaf) looks still. Don't add a fade-out
+   on click or a fade-in on load: either one brings back an empty moment, which
+   reads as a flash. Older browsers and reduced motion swap pages instantly. */
 @media (prefers-reduced-motion: no-preference) {
-  main {
-    animation: page-enter var(--page-enter-duration) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.2s;
   }
-
-  .site-footer {
-    animation: page-fade var(--page-enter-duration) ease backwards;
-  }
-
-  /* An animation, not a transition, so it replaces the entrance when a click lands
-     mid fade-in; the script passes the opacity reached so far as --leave-from. */
-  html.is-leaving :is(main, .site-footer) {
-    animation: page-leave var(--page-leave-duration) ease forwards;
-  }
-}
-
-@keyframes page-enter {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes page-leave {
-  from { opacity: var(--leave-from, 1); }
-  to   { opacity: 0; }
-}
-
-@keyframes page-fade {
-  from { opacity: 0; }
 }
 
 /* ---- Tab-panel transitions ---------------------------------------------
-   The same fade, scaled down to a panel: switching tabs fades the outgoing
-   panel out and the incoming one up from slightly below. Quicker than a page
-   swap and with a smaller lift — a panel is a smaller unit, and the tab bar
-   updates instantly so the click still lands immediately.
+   Switching tabs fades the outgoing panel out and the incoming one up from
+   slightly below. The tab bar updates instantly so the click still lands
+   immediately.
    Both halves need a script (there is no CSS hook for "the panel that just
    left"), so the timing lives in src/utils/panelFade.ts, shared by every tab
    group: the /works tabs and the experience drawer's related tabs. With JS off
    nothing here runs — /works simply stacks every panel (its <noscript> block).
-   `backwards` fill (as with `page-enter`) so no transform lingers afterwards. */
+   `backwards` fill (not `forwards`) so no transform lingers afterwards: that would
+   make the panel the containing block for any `position: fixed` descendant. */
 :root {
   --panel-leave-duration: 0.13s;
   --panel-enter-duration: 0.26s;
