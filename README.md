@@ -1,4 +1,8 @@
-# personal-site-template
+# personal-site-template (classic)
+
+> **This is the original design, frozen and no longer maintained.** The maintained
+> design is on [`main`](https://github.com/Zanger67/personal-site-template/tree/main).
+> [See this one live](https://zanger67.github.io/personal-site-template/classic/).
 
 A content-driven personal website template built with [Astro](https://astro.build/).
 Almost everything on the site — pages, timeline, works, contact tree, map — is
@@ -31,8 +35,8 @@ npm run dev       # start the dev server at http://localhost:4321
 | `npm run build`   | Type-check content collections and build to `dist/`      |
 | `npm run preview` | Serve the built `dist/` locally to preview the production build |
 
-> The site is served under a non-root base path (`/personal-site-template`), so
-> local URLs are prefixed — e.g. `http://localhost:4321/personal-site-template/`.
+> The site is served under a non-root base path (`/personal-site-template/classic`), so
+> local URLs are prefixed — e.g. `http://localhost:4321/personal-site-template/classic/`.
 > Change `base` in `astro.config.mjs` when forking (see [Configuration](#configuration)).
 
 ## Project structure
@@ -188,6 +192,8 @@ ships in the `personal-site` repo and inspects whichever repo it lives in by def
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site and publishes `dist/` to **GitHub
-Pages** on every push to `main` (and via manual `workflow_dispatch`). Set the
-repository's Pages source to "GitHub Actions" to enable it.
+This branch has no deploy workflow. The one on `main` builds it and publishes it
+under `/classic/`, next to the current design. To publish your own site from this
+design, start from the
+[`classic-v1`](https://github.com/Zanger67/personal-site-template/tree/classic-v1)
+tag, which still has its own GitHub Pages workflow.

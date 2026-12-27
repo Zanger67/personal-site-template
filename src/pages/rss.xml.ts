@@ -4,6 +4,8 @@ import type { APIContext } from 'astro';
 import { isRouteEnabled } from '@config/site';
 import profile from '../data/profile.json';
 
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 export async function GET(context: APIContext) {
   if (!isRouteEnabled('blog')) return new Response(null, { status: 404 });
   const posts = (await getCollection('blog'))
@@ -13,12 +15,12 @@ export async function GET(context: APIContext) {
   return rss({
     title: `${profile.name} — Blog`,
     description: 'Dispatches from the hive.',
-    site: context.site!,
+    site: new URL(`${base}/`, context.site),
     items: posts.map(post => ({
       title: post.data.title,
       pubDate: post.data.date,
       description: post.data.description,
-      link: `/blog/${post.id}/`,
+      link: `${base}/blog/${post.id}/`,
     })),
   });
 }

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import rehypeBaseLinks from './src/utils/rehype-base-links.mjs';
 
-const base = '/personal-site-template';
+const base = '/personal-site-template/classic';
 
 export default defineConfig({
   site: 'https://zanger67.github.io',
