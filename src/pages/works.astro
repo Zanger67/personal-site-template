@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { isRouteEnabled } from '@config/site';
-import { getWorkItems, byMainThenDate } from '../utils/works';
+import { KIND_CAT, getWorkItems, byMainThenDate } from '../utils/works';
 import profile from '../data/profile.json';
 
 if (!isRouteEnabled('works')) return Astro.rewrite('/404');
@@ -75,6 +75,7 @@ const activeId = tabs[0]?.id ?? null;
               links={item.links}
               featured={item.main}
               kind={item.kind}
+              kindColor={KIND_CAT[item.kind]}
             />
           ))}
         </section>

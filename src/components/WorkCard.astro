@@ -61,6 +61,8 @@ interface Props {
   featured?: boolean;
   /** Recent-activity type label ("Project"/"Publication"/"Blog"). Omit on single-type tabs. */
   kind?: string | null;
+  /** Colour for the kind swatch (experience-timeline category colour). */
+  kindColor?: string | null;
 }
 
 const {
@@ -78,6 +80,7 @@ const {
   links = [],
   featured = false,
   kind = null,
+  kindColor = null,
 } = Astro.props;
 
 const extAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
@@ -116,7 +119,7 @@ const fallbackLegend = asideLegend;
   <div class="work-main">
   {kind && (
     <div class="work-typerow">
-      <span class="work-kind">{kind}</span>
+      <span class="work-kind" style={kindColor ? `--cat: ${kindColor}` : undefined}>{kind}</span>
       {featured && <span class="featured-tag" title="Featured — flagged as a highlight">★ Featured</span>}
     </div>
   )}
@@ -546,8 +549,20 @@ const fallbackLegend = asideLegend;
   }
 
   .work-kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-size: 0.82rem;
     color: var(--text-muted);
+  }
+
+  /* Colour-keyed to the experience timeline via the inline --cat variable. */
+  .work-kind::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 2px;
+    background: var(--cat, var(--text-muted));
   }
 
   /* ── Header row: title (+ featured on single-type tabs) and date ───────── */

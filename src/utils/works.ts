@@ -41,7 +41,7 @@ export type WorkKind = 'Project' | 'Publication' | 'Blog';
 
 // Kind → experience-timeline category colour, so a related row's dot is colour-keyed
 // to the timeline (see CATEGORIES in experience.astro). Blog has no timeline
-// category, so it borrows Misc by design. Shared with people.ts.
+// category, so it borrows Misc by design. Shared with works.astro and people.ts.
 export const KIND_CAT: Record<WorkKind, string> = {
   Project: '#e0883c',     // timeline 'projects'
   Publication: '#a06fd6', // timeline 'research'
