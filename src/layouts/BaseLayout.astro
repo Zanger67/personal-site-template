@@ -53,6 +53,9 @@ const fullTitle = rawTitle ? title : `${title} — ${profile.name}`;
       if (t !== 'light') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
+      // 'atkinson-hyperlegible' was the previous design's default, so a browser that
+      // saved it gets the current default. All-Atkinson is now saved as 'atkinson'.
+      if (localStorage.getItem('font') === 'atkinson-hyperlegible') localStorage.removeItem('font');
       const f = localStorage.getItem('font');
       if (f) document.documentElement.setAttribute('data-font', f);
     </script>
