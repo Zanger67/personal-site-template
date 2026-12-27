@@ -127,15 +127,31 @@ const isActive = (href: string) => {
 <script>
   const toggle = document.getElementById('theme-toggle')!;
 
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let themeFade: ViewTransition | null = null;
+
+  const flipTheme = () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if (isDark) root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+  };
+
+  // Crossfades the whole page between themes (timing: `.theme-fade` in global.css).
   toggle.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (isDark) {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
+    if (!document.startViewTransition || reducedMotion.matches) {
+      flipTheme();
+      return;
     }
+    root.classList.add('theme-fade');
+    const fade = document.startViewTransition(flipTheme);
+    themeFade = fade;
+    // A second click cuts the first fade short; only the latest one cleans up.
+    fade.ready.catch(() => {});
+    fade.finished.finally(() => {
+      if (themeFade === fade) root.classList.remove('theme-fade');
+    });
   });
 
   // The header's hairline only appears once the page has scrolled under it.

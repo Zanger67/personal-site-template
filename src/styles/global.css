@@ -184,6 +184,20 @@ img {
   ::view-transition-new(*) {
     animation-duration: 0.2s;
   }
+
+  /* The dark/light toggle (Header.astro) uses the same crossfade, a little slower.
+     Without `pointer-events: none` the page ignores clicks until the fade ends. */
+  html.theme-fade::view-transition { pointer-events: none; }
+  /* Elements with a color transition of their own (filter chips, tabs) would lag
+     behind the fade, so those are off while it runs. */
+  html.theme-fade *,
+  html.theme-fade *::before,
+  html.theme-fade *::after { transition: none !important; }
+  html.theme-fade::view-transition-group(*),
+  html.theme-fade::view-transition-old(*),
+  html.theme-fade::view-transition-new(*) {
+    animation-duration: 0.35s;
+  }
 }
 
 /* ---- Tab-panel transitions ---------------------------------------------
