@@ -178,4 +178,13 @@ const scheduleCall = contacts.find(item => item.label === 'Book a Call' && item.
     color: var(--text-muted);
   }
 
+  /* Phones: a long link wraps, and a sub-link's note drops below it, rather than
+     pushing the row past the screen edge. */
+  @media (max-width: 480px) {
+    .value-cell { overflow-wrap: anywhere; }
+    .sub-row { flex-wrap: wrap; }
+    .sub-row a { flex: 1; min-width: 0; }
+    .sub-note { flex-basis: 100%; margin-left: 1.2rem; }
+  }
+
 </style>
