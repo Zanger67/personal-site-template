@@ -252,7 +252,7 @@ async function collectWorks(): Promise<PersonWork[]> {
       out.push({
         kind: 'Project',
         title: d.title,
-        href: `${base}/projects/${e.id}`,
+        href: `${base}/projects/${e.id}/`,
         external: false,
         dateLabel: fmtMonthRange(d.startDate, d.endDate),
         meta: null,             // no role ("Data Lead"/…) on the collaborators list
@@ -287,7 +287,7 @@ async function collectWorks(): Promise<PersonWork[]> {
       out.push({
         kind: 'Publication',
         title: pub.title,
-        href: pub.url || `${base}/works#publications`,
+        href: pub.url || `${base}/works/#publications`,
         external: !!pub.url,
         dateLabel: fmtPubDate(String(pub.date)),
         meta: [pub.venue, pub.distinction].filter(Boolean).join(' · ') || null,   // venue (+ distinction) — no authorship role ("Lead author"/…)
@@ -312,7 +312,7 @@ async function collectWorks(): Promise<PersonWork[]> {
       out.push({
         kind: 'Blog',
         title: d.title,
-        href: `${base}/blog/${e.id}`,
+        href: `${base}/blog/${e.id}/`,
         external: false,
         dateLabel: fmtFullDate(d.date),
         meta: null,             // no role on the collaborators list

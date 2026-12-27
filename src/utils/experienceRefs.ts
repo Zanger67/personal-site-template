@@ -36,5 +36,5 @@ export function roleRef(org: string, role: string, start?: string | null): strin
 // The deep link itself. `base` is the site's BASE_URL, already stripped of any
 // trailing slash by the caller.
 export function experienceRefHref(base: string, ref: string): string {
-  return `${base}/experience#sel=${ref}`;
+  return `${base}/experience/#sel=${ref}`;
 }

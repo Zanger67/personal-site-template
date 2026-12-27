@@ -724,7 +724,7 @@ const items: Item[] = [
     description: p.data.description, subtitle: p.data.role ?? null, affiliations: p.data.affiliations || [],
     // The project's own detail page — surfaced as a "see full" link under the
     // description (see buildDrawer), not as a d-links button. Gated on the route.
-    detailUrl: projectsEnabled ? `${base}/projects/${p.id}` : null,
+    detailUrl: projectsEnabled ? `${base}/projects/${p.id}/` : null,
     links: [
       { label: 'Visit', url: p.data.url }, { label: 'Repo', url: p.data.repo }, { label: 'Template', url: p.data.template }, { label: 'Sample', url: p.data.sample }, ...extraLinks(p.data.urls), ...extraLinks(p.data.features),
     ], main: p.data.main,
@@ -759,7 +759,7 @@ const items: Item[] = [
 const projectListItems = projects
   .map(p => ({
     title: p.data.title,
-    href: projectsEnabled ? `${base}/projects/${p.id}` : (p.data.url ?? p.data.repo ?? null),
+    href: projectsEnabled ? `${base}/projects/${p.id}/` : (p.data.url ?? p.data.repo ?? null),
     dateLabel: fmtMonthRange(p.data.startDate, p.data.endDate),
     endSort: p.data.endDate ? p.data.endDate.valueOf() : Number.MAX_SAFE_INTEGER,
     startSort: p.data.startDate.valueOf(),

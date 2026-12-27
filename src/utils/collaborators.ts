@@ -54,7 +54,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 // Deep link to a person's dropdown on /collaborators. The page reads this hash on
 // load (and intercepts same-page clicks) to open that person, scroll to them and
 // flash a highlight — see src/pages/collaborators.astro.
-export const collaboratorHref = (slug: string): string => `${base}/collaborators#p-${slug}`;
+export const collaboratorHref = (slug: string): string => `${base}/collaborators/#p-${slug}`;
 
 // Normalize a name (or an already-slug) into a registry key: strip accents,
 // lowercase, non-alphanumeric runs → single hyphens, trimmed. Idempotent on slugs

@@ -18,9 +18,9 @@ export default defineConfig({
   // forward the old standalone URLs to the matching tab. (Detail pages like
   // /projects/<slug> and /blog/<slug> are unaffected.)
   redirects: {
-    '/timeline': `${base}/experience`,
-    '/projects': `${base}/works#projects`,
-    '/publications': `${base}/works#publications`,
-    '/blog': `${base}/works#blog`,
+    '/timeline': `${base}/experience/`,
+    '/projects': `${base}/works/#projects`,
+    '/publications': `${base}/works/#publications`,
+    '/blog': `${base}/works/#blog`,
   },
 });

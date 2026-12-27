@@ -197,7 +197,7 @@ const personGraph = buildPersonGraph({
       <section class="home-section">
         <div class="section-head">
           <h2>Selected publications</h2>
-          {isRouteEnabled('works') && <a href={`${base}/works#publications`}>All publications &rarr;</a>}
+          {isRouteEnabled('works') && <a href={`${base}/works/#publications`}>All publications &rarr;</a>}
         </div>
         <ol class="row-list">
           {papers.map(p => (
@@ -218,7 +218,7 @@ const personGraph = buildPersonGraph({
       <section class="home-section">
         <div class="section-head">
           <h2>Projects</h2>
-          {isRouteEnabled('works') && <a href={`${base}/works#projects`}>All projects &rarr;</a>}
+          {isRouteEnabled('works') && <a href={`${base}/works/#projects`}>All projects &rarr;</a>}
         </div>
         <ul class="row-list project-grid">
           {projectCards.map(p => (
@@ -237,7 +237,7 @@ const personGraph = buildPersonGraph({
       <section class="home-section">
         <div class="section-head">
           <h2>{experienceHeading}</h2>
-          {isRouteEnabled('experience') && <a href={`${base}/experience`}>All experience &rarr;</a>}
+          {isRouteEnabled('experience') && <a href={`${base}/experience/`}>All experience &rarr;</a>}
         </div>
         {Earlier && <div class="prose-links earlier"><Earlier /></div>}
         {timelineRows.length > 0 && (
@@ -257,13 +257,13 @@ const personGraph = buildPersonGraph({
       <section class="home-section">
         <div class="section-head">
           <h2>Blog</h2>
-          {isRouteEnabled('works') && <a href={`${base}/works#blog`}>All posts &rarr;</a>}
+          {isRouteEnabled('works') && <a href={`${base}/works/#blog`}>All posts &rarr;</a>}
         </div>
         <ul class="row-list line-list">
           {posts.map(post => (
             <li class="row-dated">
               <span class="row-date">{fmtFullDate(post.data.date)}</span>
-              <a class="line-name" href={`${base}/blog/${post.id}`}>{post.data.title}</a>
+              <a class="line-name" href={`${base}/blog/${post.id}/`}>{post.data.title}</a>
             </li>
           ))}
         </ul>
@@ -279,7 +279,7 @@ const personGraph = buildPersonGraph({
               <span class="row-date">Places</span>
               <span class="line-detail is-flush">
                 {cities.map((c, i) => <Fragment>{i > 0 && ' · '}{c.label}{c.type === 'current' && ' (now)'}{c.type === 'hometown' && ' (hometown)'}</Fragment>)}
-                {isRouteEnabled('map') && <Fragment> · <a href={`${base}/map`}>Full map &rarr;</a></Fragment>}
+                {isRouteEnabled('map') && <Fragment> · <a href={`${base}/map/`}>Full map &rarr;</a></Fragment>}
               </span>
             </li>
           )}

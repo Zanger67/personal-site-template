@@ -22,4 +22,4 @@ period-correct parts to scheduling volunteer wrench time.
 - Recruited and scheduled volunteer mechanics across the semester.
 - Documented the restoration with before/after photos for the archive.
 
-It pairs nicely with the rest of the [campus projects](/projects).
+It pairs nicely with the rest of the [campus projects](/works/#projects).
