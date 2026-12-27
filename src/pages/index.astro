@@ -77,8 +77,8 @@ const eduRows: RoleRow[] = !showHomeSection('education') ? [] : education.map(ed
   dates: fmtRoleRange(ed.start, ed.end),
 }));
 
-// Each group is set off from the one above it by a small gap.
-const timelineGroups = [...roleGroups, eduRows].filter(g => g.length > 0);
+// One evenly spaced list: running roles, finished roles, then education.
+const timelineRows = [...roleGroups.flat(), ...eduRows];
 
 const posts = (await getCollection('blog'))
   .filter(post => !post.data.draft)
@@ -240,14 +240,14 @@ const personGraph = buildPersonGraph({
           {isRouteEnabled('experience') && <a href={`${base}/experience`}>All experience &rarr;</a>}
         </div>
         {Earlier && <div class="prose-links earlier"><Earlier /></div>}
-        {timelineGroups.length > 0 && (
+        {timelineRows.length > 0 && (
           <ul class="row-list line-list">
-            {timelineGroups.map((group, g) => group.map((r, i) => (
-              <li class:list={['row-dated', g > 0 && i === 0 && 'line-break']}>
+            {timelineRows.map(r => (
+              <li class="row-dated">
                 <span class="row-date">{r.dates}</span>
                 <span>{r.url ? <a class="line-name" href={r.url} target="_blank" rel="noopener noreferrer">{r.org}</a> : <span class="line-name">{r.org}</span>}<span class="line-detail">{r.role}</span></span>
               </li>
-            )))}
+            ))}
           </ul>
         )}
       </section>
@@ -424,7 +424,6 @@ const personGraph = buildPersonGraph({
   }
 
   .line-list li { margin: 0; }
-  .line-break { padding-top: 8px; }
   .line-name { color: var(--ink); font-weight: 500; }
   .line-name:is(a):hover { color: var(--accent); }
   .line-detail { margin-left: 10px; color: var(--text-muted); }
