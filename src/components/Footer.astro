@@ -165,4 +165,12 @@ const links = enabledFooterLinks.map(l => ({
   .footer-credit a:hover {
     color: var(--accent);
   }
+
+  /* Phones: the copyright takes its own line, so the wider credit under it hangs
+     from the left margin instead of running past it. */
+  @media (max-width: 480px) {
+    .footer-right,
+    .footer-copy { width: 100%; }
+    .footer-credit { right: auto; left: 0; }
+  }
 </style>
