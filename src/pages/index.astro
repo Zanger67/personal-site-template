@@ -104,6 +104,11 @@ const papers = works.filter(w => w.kind === 'Publication' && w.main).sort(byStar
 const projectCards = showHomeSection('projects')
   ? works.filter(w => w.kind === 'Project').sort(byMainThenDate).slice(0, 3)
   : [];
+// The papers' "more" link. With no project cards beside them, this is the only way
+// from here into /works, so it opens the whole page rather than one tab of it.
+const papersMore = projectCards.length > 0
+  ? { label: 'All publications', href: `${base}/works/#publications` }
+  : { label: 'All works', href: `${base}/works/` };
 const extAttrs = (external: boolean) => external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
 const roleParts = profile.subtitle.split('|').map(p => p.trim());
@@ -197,7 +202,7 @@ const personGraph = buildPersonGraph({
       <section class="home-section">
         <div class="section-head">
           <h2>Selected publications</h2>
-          {isRouteEnabled('works') && <a href={`${base}/works/#publications`}>All publications &rarr;</a>}
+          {isRouteEnabled('works') && <a href={papersMore.href}>{papersMore.label} &rarr;</a>}
         </div>
         <ol class="row-list">
           {papers.map(p => (
